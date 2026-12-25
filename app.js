@@ -25,7 +25,7 @@
     if (lokasi.indexOf('wa_') === 0) {
       track('klik_whatsapp', { lokasi: lokasi, item: el.getAttribute('data-item') || '' });
       track('generate_lead', { method: 'whatsapp', lokasi: lokasi });
-    } else if (lokasi !== 'form_submit') {
+    } else if (lokasi.indexOf('form_') !== 0) {
       track('klik_cta', { lokasi: lokasi });
     }
   });
@@ -254,6 +254,36 @@
     window.open(waLink(teks), '_blank', 'noopener');
     document.getElementById('form-ok').hidden = false;
   });
+
+  // Formulir langganan email (Brevo)
+  var lg = document.getElementById('form-langganan');
+  if (lg && C.brevoForm) {
+    document.getElementById('langganan').hidden = false;
+    lg.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = document.getElementById('langganan-error'), ok = document.getElementById('langganan-ok'), tombol = lg.querySelector('button');
+      var gagal = function (t) { err.textContent = t; err.hidden = false; };
+      err.hidden = true; ok.hidden = true;
+      if (!lg.nama.value.trim()) return gagal('Isi nama kamu dulu.');
+      if (!lg.email.value.trim() || !lg.email.checkValidity()) return gagal('Cek lagi alamat emailnya, contoh: nama@email.com.');
+      if (!lg.setuju.checked) return gagal('Centang persetujuan dulu supaya kami boleh mengirim email.');
+      var data = new FormData();
+      data.append('FIRSTNAME', lg.nama.value.trim());
+      data.append('EMAIL', lg.email.value.trim());
+      data.append('email_address_check', lg.email_address_check.value);
+      data.append('locale', 'en');
+      tombol.disabled = true;
+      fetch(C.brevoForm + '?isAjax=1', { method: 'POST', body: data })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (!r.success) throw new Error('ditolak');
+          ok.hidden = false; lg.reset();
+          track('sign_up', { method: 'email' });
+        })
+        .catch(function () { gagal('Pendaftaran belum terkirim. Cek koneksi internetmu, lalu coba lagi.'); })
+        .finally(function () { tombol.disabled = false; });
+    });
+  }
 
   // FAQ
   document.querySelectorAll('[data-faq]').forEach(function (btn) {

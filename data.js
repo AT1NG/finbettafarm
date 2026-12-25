@@ -24,6 +24,9 @@ window.FBF = {
   // Email penerima salinan pesanan dari formulir (lewat FormSubmit). Kosong = hanya WhatsApp.
   formEmail: '',
 
+  // Alamat formulir pendaftaran email dari Brevo (https://...sibforms.com/serve/...). Kosong = bagian ini disembunyikan.
+  brevoForm: 'https://3a8315d2.sibforms.com/serve/MUIFALwdlhgWrrb3P94xtzrp1ZYIJZx2JG58rkWqtaKaeV4_7gVMiJKBmD0mh12LAxvOXzhIa4w3Y7cgHLzF109I0l5TasrLj3QwxkQHU4TxSRNy_0sbvUrAKneCAp1rC9HPhA28UUyljNAL39ub9H10Pmd-SUdPmNfFTGdbfoCmM33rMYvQmHoFIpQqRtX-Nsq1eqvX2XevU91k2g==',
+
   // Batas "sisa sedikit"
   stokSedikit: 2,
   // Jumlah stok yang dianggap toples penuh
