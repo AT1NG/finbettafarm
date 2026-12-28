@@ -19,7 +19,7 @@ window.FBF = {
   garansi: '',
 
   // ID pengukuran Google Analytics 4 (format G-XXXXXXX). Kosong = tracking mati.
-  ga4: 'G-NGJ83G1N66',
+  ga4: 'G-CMXB06L6R1',
 
   // Email penerima salinan pesanan dari formulir (lewat FormSubmit). Kosong = hanya WhatsApp.
   formEmail: '',

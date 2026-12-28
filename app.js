@@ -5,18 +5,9 @@
   var rupiah = function (n) { return 'Rp' + Number(n).toLocaleString('id-ID'); };
   var waLink = function (text) { return 'https://wa.me/' + C.wa + '?text=' + encodeURIComponent(text); };
 
-  // Google Analytics 4 (dimuat setelah halaman selesai agar tidak memperlambat)
+  // Google Analytics 4: tag dipasang di <head> index.html, di sini hanya mengirim event
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  if (C.ga4) {
-    window.gtag('js', new Date());
-    window.gtag('config', C.ga4);
-    window.addEventListener('load', function () {
-      var g = document.createElement('script');
-      g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + C.ga4;
-      document.head.appendChild(g);
-    });
-  }
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   function track(nama, data) { if (C.ga4) window.gtag('event', nama, data || {}); }
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-track]');
