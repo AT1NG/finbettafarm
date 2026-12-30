@@ -182,9 +182,15 @@
     });
   }
 
+  // Link share Google Drive diubah jadi link gambar langsung
+  function fotoUrl(u) {
+    var m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]+)/.exec(u || '');
+    return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000' : u;
+  }
+
   function toItems(objs) {
     return objs.map(function (o) {
-      return { nama: o.nama, jenis: o.jenis, warna: o.warna, foto: o.foto, harga: parseInt(String(o.harga).replace(/\D/g, ''), 10) || 0, stok: parseInt(o.stok, 10) || 0 };
+      return { nama: o.nama, jenis: o.jenis, warna: o.warna, foto: fotoUrl(o.foto), harga: parseInt(String(o.harga).replace(/\D/g, ''), 10) || 0, stok: parseInt(o.stok, 10) || 0 };
     }).filter(function (o) { return o.nama; });
   }
 
