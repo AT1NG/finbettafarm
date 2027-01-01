@@ -9,6 +9,10 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   function track(nama, data) { if (C.ga4) window.gtag('event', nama, data || {}); }
+  // Google Tag Manager: dikirim ke dataLayer, lalu dibaca trigger Custom Event "click_cta"
+  function pushCta(jenis, lokasi, item) {
+    window.dataLayer.push({ event: 'click_cta', cta_jenis: jenis, cta_lokasi: lokasi, cta_item: item || '(umum)' });
+  }
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-track]');
     if (!el) return;
@@ -16,6 +20,7 @@
     if (lokasi.indexOf('wa_') === 0) {
       track('klik_whatsapp', { lokasi: lokasi, item: el.getAttribute('data-item') || '' });
       track('generate_lead', { method: 'whatsapp', lokasi: lokasi });
+      pushCta('whatsapp', lokasi, el.getAttribute('data-item'));
     } else if (lokasi.indexOf('form_') !== 0) {
       track('klik_cta', { lokasi: lokasi });
     }
@@ -241,6 +246,7 @@
     var teks = 'Halo Fin Betta Farm, saya ' + nama + '.\nSaya mau pesan: ' + varian + ' sebanyak ' + jumlah + ' ekor.\nLokasi: ' + lokasi + '\nPengambilan: ' + cara + '\nMohon info total dan cara bayarnya.';
     track('kirim_formulir', { item: varian, jumlah: jumlah, pengambilan: cara });
     track('generate_lead', { method: 'whatsapp_form', item: varian });
+    pushCta('formulir', 'form_pesan', varian);
     if (C.formEmail) {
       fetch('https://formsubmit.co/ajax/' + C.formEmail, {
         method: 'POST', keepalive: true,
